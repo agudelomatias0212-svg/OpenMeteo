@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Clima</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+    <main class="contenedor">
+        <h1>Dashboard de Clima</h1>
+
+        <form id="form-busqueda" class="buscador">
+            <input type="text" id="input-ciudad" placeholder="Escribe una ciudad..." autocomplete="off">
+            <button type="submit" id="btn-buscar" class="btn btn-primario">Buscar</button>
+            <button type="button" id="btn-celsius" class="btn btn-unidad">°C</button>
+            <button type="button" id="btn-fahrenheit" class="btn btn-unidad">°F</button>
+        </form>
+
+        <div id="mensaje" hidden class="mensaje"></div>
+
+        <div class="dashboard">
+            <section id="contenido" class="card">
+                <p class="texto-suave">Busca una ciudad para ver su clima.</p>
+            </section>
+
+            <aside class="card">
+                <h2>Historial</h2>
+                <ul id="lista-historial"  class="lista-historial"></ul>
+            </aside>
+
+            <section class="card">
+                <h2>Lluvia próximas 6 horas</h2>
+                <div id="lluvia">
+                    <p class="texto-suave">Busca una ciudad para ver el pronóstico de lluvia.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
