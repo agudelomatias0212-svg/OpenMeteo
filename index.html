@@ -12,13 +12,13 @@
         <h1>Dashboard de Clima</h1>
 
         <form id="form-busqueda" class="buscador">
-            <input type="text" id="input-ciudad" placeholder="Escribe una ciudad..." autocomplete="off">
+            <input type="text" id="input-ciudad" placeholder="Escribe una ciudad...">
             <button type="submit" id="btn-buscar" class="btn btn-primario">Buscar</button>
             <button type="button" id="btn-celsius" class="btn btn-unidad">°C</button>
             <button type="button" id="btn-fahrenheit" class="btn btn-unidad">°F</button>
         </form>
 
-        <div id="mensaje" hidden class="mensaje"></div>
+        <div id="mensaje" class="mensaje oculto"></div>
 
         <div class="dashboard">
             <section id="contenido" class="card">
@@ -29,7 +29,7 @@
                 <h2>Historial</h2>
                 <ul id="lista-historial"  class="lista-historial"></ul>
             </aside>
-
+            
             <section class="card">
                 <h2>Lluvia próximas 6 horas</h2>
                 <div id="lluvia">
