@@ -1,0 +1,121 @@
+/* ===== Variables ===== */
+:root {
+    --color-fondo: #eef2f7;
+    --color-tarjeta: #ffffff;
+    --color-texto: #1f2933;
+    --color-suave: #6b7280;
+    --color-borde: #dde3ea;
+    --color-primario: #2563eb;
+    --color-error: #b91c1c;
+    --color-error-fondo: #fde8e8;
+    --color-aviso-fondo: #e0ecff;
+    --radio: 10px;
+}
+
+/* ===== Base (móvil) ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+.contenedor {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+h1 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.1rem;
+}
+
+p {
+    margin-bottom: 0.5rem;
+}
+
+.texto-suave {
+    color: var(--color-suave);
+}
+
+/* ===== Buscador ===== */
+.buscador {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.buscador input {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+}
+
+/* ===== Botones ===== */
+.btn {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border: 1px solid var(--color-primario);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-primario {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+.btn-primario:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-unidad {
+    background-color: white;
+    color: var(--color-primario);
+}
+
+.btn-unidad.activo {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+/* ===== Mensajes ===== */
+.mensaje {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    background-color: var(--color-error-fondo);
+    color: var(--color-error);
+}
+
+.oculto {
+    display: none;
+}
+
+/* ===== Tarjetas ===== */
+.dashboard {
+    display: grid;
+    gap: 1rem;
+}
+
+.card {
+    padding: 1.25rem;
+    background-color: var(--color-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
