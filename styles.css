@@ -119,3 +119,116 @@ p {
     border: 1px solid var(--color-borde);
     border-radius: var(--radio);
 }
+
+/* ===== Clima actual ===== */
+.ciudad {
+    margin-bottom: 0.25rem;
+    font-size: 1.5rem;
+}
+
+.temperatura {
+    margin: 0.5rem 0;
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.dato {
+    margin: 0;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--color-borde);
+}
+
+/* ===== Listas ===== */
+.lista-opciones,
+.lista-historial,
+.lista-lluvia {
+    list-style: none;
+}
+
+.lista-historial li,
+.lista-lluvia li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--color-borde);
+}
+
+/* ===== Varios resultados ===== */
+.opcion {
+    width: 100%;
+    padding: 0.75rem 0;
+    text-align: left;
+    font-size: 1rem;
+    background: none;
+    border: none;
+    border-top: 1px solid var(--color-borde);
+    cursor: pointer;
+}
+
+.opcion strong {
+    display: block;
+    color: var(--color-primario);
+}
+
+.opcion span {
+    font-size: 0.85rem;
+    color: var(--color-suave);
+}
+
+/* ===== Historial ===== */
+.btn-ciudad {
+    font-size: 1rem;
+    text-align: left;
+    color: var(--color-primario);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-eliminar {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.85rem;
+    color: var(--color-error);
+    background-color: white;
+    border: 1px solid var(--color-error);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ===== Lluvia (requisito adicional) ===== */
+.recomendacion {
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+    padding: 0.75rem;
+    border-radius: 8px;
+    background-color: var(--color-aviso-fondo);
+}
+
+/* ===== Tablet ===== */
+@media (width >= 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .buscador input {
+        flex: 1;
+        width: auto;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+/* ===== Escritorio ===== */
+@media (width >= 1024px) {
+    .dashboard {
+        grid-template-columns: 2fr 1fr;
+    }
+
+    .temperatura {
+        font-size: 3.5rem;
+    }
+}
