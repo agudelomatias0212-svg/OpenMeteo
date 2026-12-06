@@ -1,0 +1,47 @@
+const DESCRIPCIONES = {
+    0: "Cielo despejado",
+    1: "Mayormente despejado",
+    2: "Parcialmente nublado",
+    3: "Nublado",
+    45: "Niebla",
+    48: "Niebla",
+    51: "Llovizna ligera",
+    53: "Llovizna moderada",
+    55: "Llovizna intensa",
+    56: "Llovizna helada ligera",
+    57: "Llovizna helada intensa",
+    61: "Lluvia ligera",
+    63: "Lluvia moderada",
+    65: "Lluvia fuerte",
+    66: "Lluvia helada ligera",
+    67: "Lluvia helada fuerte",
+    71: "Nevada ligera",
+    73: "Nevada moderada",
+    75: "Nevada fuerte",
+    77: "Granos de nieve",
+    80: "Chubascos ligeros",
+    81: "Chubascos moderados",
+    82: "Chubascos violentos",
+    85: "Chubascos de nieve ligeros",
+    86: "Chubascos de nieve fuertes",
+    95: "Tormenta eléctrica",
+    96: "Tormenta eléctrica con granizo ligero",
+    99: "Tormenta eléctrica con granizo fuerte"
+};
+
+export function obtenerDescripcion(codigo) {
+    return DESCRIPCIONES[codigo] ?? "Estado del clima desconocido";
+}
+
+export function formatearUbicacion(ciudad) {
+    if (ciudad.admin1) {
+        return `${ciudad.admin1}, ${ciudad.country}`;
+    }
+    return ciudad.country;
+}
+
+// La API entrega la fecha como "2026-12-06T14:00": se parte por la "T" y se toma la hora
+export function formatearHora(fechaHora) {
+    const partes = fechaHora.split("T");
+    return partes[1];
+}
