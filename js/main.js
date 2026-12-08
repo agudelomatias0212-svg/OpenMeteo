@@ -77,3 +77,49 @@ async function consultarClima(ciudad) {
         desactivarCarga(btnBuscar);
     }
 }
+
+function cambiarUnidad(nuevaUnidad) {
+    unidad = nuevaUnidad;
+    guardarUnidad(unidad);
+    marcarUnidad(btnCelsius, btnFahrenheit, unidad);
+
+    if (ciudadActual) {
+        consultarClima(ciudadActual);
+    }
+}
+
+// ===== Eventos =====
+formBusqueda.addEventListener("submit", (e) => {
+    e.preventDefault();
+    buscar(inputCiudad.value);
+});
+
+contenido.addEventListener("click", (e) => {
+    const opcion = e.target.closest(".opcion");
+    if (!opcion) return;
+
+    const ciudad = resultados[Number(opcion.dataset.indice)];
+    consultarClima(ciudad);
+});
+
+listaHistorial.addEventListener("click", (e) => {
+    const item = e.target.closest("li");
+    if (!item || !item.dataset.id) return;
+
+    const id = Number(item.dataset.id);
+
+    if (e.target.classList.contains("btn-eliminar")) {
+        historial = eliminarDelHistorial(id);
+        mostrarHistorial(listaHistorial, historial);
+    } else if (e.target.classList.contains("btn-ciudad")) {
+        const ciudad = historial.find((guardada) => guardada.id === id);
+        consultarClima(ciudad);
+    }
+});
+
+btnCelsius.addEventListener("click", () => cambiarUnidad("celsius"));
+btnFahrenheit.addEventListener("click", () => cambiarUnidad("fahrenheit"));
+
+// ===== Inicio =====
+marcarUnidad(btnCelsius, btnFahrenheit, unidad);
+mostrarHistorial(listaHistorial, historial);
